@@ -1,0 +1,1023 @@
+/* ==========================================================================
+   DESIGN SYSTEM, KEY VARIABLES & TRANSITIONS
+   ========================================================================== */
+:root {
+    --bg-dark: #070211;
+    --bg-card-dark: #131318;
+    --primary-red: #FF0000;
+    --primary-red-hover: #E60000;
+    --text-dark: #070211;
+    --text-light: #FFFFFF;
+    --text-muted: rgba(255, 255, 255, 0.8);
+    --text-body-gray: #555555;
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Merriweather', Georgia, serif;
+    --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   RESET & SYSTEM BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & ACCENTS
+   ========================================================================== */
+.section-tag {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-red);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-tag-dark {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.red-text {
+    color: var(--primary-red);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-red-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
+}
+
+.btn-red {
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.2);
+}
+
+.btn-red:hover {
+    background-color: var(--primary-red-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   SECTION 1: HERO/BANNER
+   ========================================================================== */
+.hero-section {
+    background: url('images/Banner%20Image.png') no-repeat center center/cover;
+    height: 80vh;
+    min-height: 550px;
+    border-radius: 16px;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 1200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(7, 2, 17, 0.4) 0%, rgba(7, 2, 17, 0.8) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+/* Micro design touch: Massive gold watermarked title behind */
+.hero-content::after {
+    content: "NEW YEAR!";
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11rem;
+    font-weight: 900;
+    color: rgba(255, 215, 0, 0.08);
+    letter-spacing: 5px;
+    white-space: nowrap;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-subtitle {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.hero-title {
+    font-family: var(--font-sans);
+    font-size: 4.8rem;
+    font-weight: 900;
+    color: var(--text-light);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+/* ==========================================================================
+   SECTION 2: OFFER SECTION (65% OFF)
+   ========================================================================== */
+.offer-section {
+    padding: 80px 0;
+    background-color: #FFFFFF;
+}
+
+.offer-container {
+    text-align: center;
+}
+
+.offer-discount {
+    font-size: 5.5rem;
+    font-weight: 900;
+    color: var(--primary-red);
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.offer-tagline {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-red);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.offer-category {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 40px;
+}
+
+.offer-image-box {
+    display: inline-block;
+    max-width: 550px;
+    width: 100%;
+}
+
+.offer-img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.offer-image-box:hover .offer-img {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   SECTION 3: PARTY SECTION (Welcome & Venue)
+   ========================================================================== */
+.party-section {
+    padding: 60px 0;
+    background-color: #FFFFFF;
+}
+
+/* Part 1: Welcome */
+.party-welcome {
+    background: linear-gradient(90deg, rgba(7, 2, 17, 0.92) 0%, rgba(7, 2, 17, 0.75) 100%), url('images/New%20Year%20Photo.png') no-repeat center center/cover;
+    border-radius: 16px;
+    padding: 70px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    color: var(--text-light);
+    margin-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.party-welcome-text {
+    flex: 1.2;
+    z-index: 2;
+}
+
+.party-title {
+    font-family: var(--font-serif);
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.party-description {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.party-welcome-image {
+    flex: 0.8;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+    z-index: 2;
+}
+
+.party-img {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.party-welcome:hover .party-img {
+    transform: translateY(-5px);
+}
+
+/* Part 2: Venue Card */
+.venue-card {
+    background: linear-gradient(180deg, rgba(255, 0, 0, 0.04) 0%, rgba(255, 0, 0, 0.01) 100%);
+    border: 1.5px solid rgba(255, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 50px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.venue-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.venue-info {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.venue-label {
+    color: var(--primary-red);
+}
+
+.venue-action {
+    display: flex;
+    align-items: center;
+}
+
+/* ==========================================================================
+   SECTION 4: BEST OFFER SECTION (Coming Soon)
+   ========================================================================== */
+.best-offer-section {
+    padding: 80px 0;
+    background-color: #FFFFFF;
+}
+
+.best-offer-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 1.2fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.best-offer-left {
+    text-align: left;
+}
+
+.best-offer-title {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.best-offer-text {
+    font-size: 1rem;
+    color: var(--text-body-gray);
+    line-height: 1.8;
+}
+
+.best-offer-center {
+    display: flex;
+    justify-content: center;
+}
+
+.circular-frame {
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    border: 14px solid var(--primary-red);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 35px rgba(255, 0, 0, 0.08);
+    transition: var(--transition-smooth);
+}
+
+.circular-frame:hover {
+    transform: scale(1.04) rotate(2deg);
+    box-shadow: 0 15px 40px rgba(255, 0, 0, 0.15);
+}
+
+.circular-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.best-offer-right {
+    text-align: left;
+}
+
+.best-offer-year {
+    font-size: 4.2rem;
+    font-weight: 900;
+    color: var(--primary-red);
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+
+.ribbon-box {
+    margin-top: 30px;
+}
+
+.ribbon-img {
+    max-width: 130px;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+.ribbon-box:hover .ribbon-img {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+/* ==========================================================================
+   SECTION 5: SALES SECTION (Holidays Sale 50%)
+   ========================================================================== */
+.sales-section {
+    padding: 80px 0;
+    background-color: #FFFFFF;
+}
+
+.sales-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.sales-title {
+    font-family: var(--font-serif);
+    font-size: 3.4rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.sales-description {
+    font-size: 1rem;
+    color: var(--text-body-gray);
+    max-width: 820px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+.sales-banner-container {
+    overflow: visible;
+}
+
+.sales-banner {
+    background-color: var(--primary-red);
+    border-radius: 20px;
+    padding: 60px 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    box-shadow: 0 20px 45px rgba(255, 0, 0, 0.22);
+    position: relative;
+}
+
+.sales-banner-left {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.gift-box-img {
+    max-width: 100%;
+    height: auto;
+    transform: scale(1.15);
+    animation: floatingGift 3.5s ease-in-out infinite;
+}
+
+.sales-banner-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.girl-image-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.girl-img {
+    border-radius: 12px;
+    border: 7px solid #FFFFFF;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    max-width: 100%;
+    transition: var(--transition-smooth);
+}
+
+.sales-banner:hover .girl-img {
+    transform: translateY(-5px);
+}
+
+.discount-badge {
+    position: absolute;
+    bottom: -15px;
+    left: -45px;
+    background-color: var(--primary-red);
+    border: 6px solid #FFFFFF;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+    transform: rotate(-18deg);
+    transition: var(--transition-smooth);
+}
+
+.discount-badge:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.badge-text {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text-light);
+    font-family: var(--font-sans);
+    line-height: 1.15;
+}
+
+/* Keyframes for Exploding box floating effect */
+@keyframes floatingGift {
+    0% { transform: translateY(0) scale(1.15); }
+    50% { transform: translateY(-8px) scale(1.17); }
+    100% { transform: translateY(0) scale(1.15); }
+}
+
+/* ==========================================================================
+   SECTION 6: PORTFOLIO SECTION
+   ========================================================================== */
+.portfolio-section {
+    padding: 85px 0;
+    background-color: #FFFFFF;
+}
+
+.portfolio-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.portfolio-title {
+    font-family: var(--font-serif);
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.portfolio-description {
+    font-size: 1rem;
+    color: var(--text-body-gray);
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.portfolio-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-premium);
+    background-color: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.portfolio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    border-color: rgba(255, 0, 0, 0.15);
+}
+
+.portfolio-img-box {
+    width: 100%;
+    height: 270px;
+    background-color: #FAFAFA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.portfolio-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.portfolio-card:hover .portfolio-img {
+    transform: scale(1.06);
+}
+
+/* ==========================================================================
+   SECTION 7: NEWSLETTER SECTION
+   ========================================================================== */
+.newsletter-section {
+    padding: 80px 0;
+    background-color: #FFFFFF;
+}
+
+.newsletter-card {
+    background: linear-gradient(180deg, rgba(255, 0, 0, 0.04) 0%, rgba(255, 0, 0, 0.01) 100%);
+    border: 1.5px solid rgba(255, 0, 0, 0.06);
+    border-radius: 20px;
+    padding: 70px 40px;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.newsletter-icon {
+    margin-bottom: 20px;
+}
+
+.envelope-img {
+    max-width: 80px;
+    margin: 0 auto;
+    animation: floatingEnvelope 3s ease-in-out infinite;
+}
+
+.newsletter-title {
+    font-family: var(--font-serif);
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.newsletter-description {
+    font-size: 1rem;
+    color: var(--text-body-gray);
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 580px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    border-radius: 50px;
+    padding: 6px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    border: 1.5px solid rgba(0, 0, 0, 0.06);
+}
+
+.newsletter-input {
+    flex: 1;
+    border: none;
+    padding: 15px 25px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--text-dark);
+    outline: none;
+    border-radius: 50px;
+    background: transparent;
+}
+
+.newsletter-input::placeholder {
+    color: rgba(7, 2, 17, 0.4);
+}
+
+.newsletter-btn {
+    border-radius: 50px;
+    padding: 15px 40px;
+    font-weight: 700;
+}
+
+/* Floating animation for envelope */
+@keyframes floatingEnvelope {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+    100% { transform: translateY(0); }
+}
+
+/* ==========================================================================
+   SECTION 8: FOOTER SECTION
+   ========================================================================== */
+.footer-section {
+    background-color: var(--bg-dark);
+    padding: 85px 0 45px;
+    color: var(--text-light);
+}
+
+.footer-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-address p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+.footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.contact-icon {
+    width: 20px;
+    height: auto;
+}
+
+.contact-item a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+    color: var(--primary-red);
+}
+
+.footer-divider {
+    border: 0;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: 25px 0;
+}
+
+.footer-social-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px 0;
+}
+
+.social-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    background: transparent;
+    text-decoration: none;
+}
+
+.social-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    transition: var(--transition-smooth);
+}
+
+.social-circle:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(255, 255, 255, 0.05);
+}
+
+.social-circle:hover .social-icon {
+    transform: scale(1.1);
+}
+
+.footer-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.95rem;
+}
+
+.unsubscribe-link {
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.unsubscribe-link:hover {
+    color: var(--primary-red);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+
+/* Tablet Screens (max-width: 992px) */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 3.6rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.8rem;
+    }
+    
+    .hero-content::after {
+        font-size: 8rem;
+        bottom: -40px;
+    }
+
+    .best-offer-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        text-align: center;
+    }
+    
+    .best-offer-left, .best-offer-right {
+        text-align: center;
+    }
+    
+    .ribbon-box {
+        display: flex;
+        justify-content: center;
+    }
+
+    .sales-banner {
+        flex-direction: column;
+        padding: 60px 40px;
+        text-align: center;
+    }
+    
+    .sales-banner-left {
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    
+    .sales-banner-right {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .gift-box-img {
+        max-width: 320px;
+        transform: scale(1.0);
+    }
+    
+    @keyframes floatingGift {
+        0% { transform: translateY(0) scale(1.0); }
+        50% { transform: translateY(-8px) scale(1.02); }
+        100% { transform: translateY(0) scale(1.0); }
+    }
+
+    .discount-badge {
+        left: 50%;
+        transform: translateX(-50%) rotate(-15deg);
+        bottom: -30px;
+    }
+    
+    .discount-badge:hover {
+        transform: translateX(-50%) scale(1.08) rotate(5deg);
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Screens (max-width: 768px) */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 60vh;
+        min-height: 450px;
+    }
+    
+    .hero-title {
+        font-size: 2.6rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.4rem;
+    }
+    
+    .hero-content::after {
+        display: none; /* Hide complex watermark text on small screens */
+    }
+
+    .offer-discount {
+        font-size: 4rem;
+    }
+    
+    .offer-category {
+        font-size: 1.8rem;
+    }
+
+    .party-welcome {
+        flex-direction: column;
+        padding: 50px 30px;
+        text-align: center;
+    }
+    
+    .party-title {
+        font-size: 2.4rem;
+    }
+    
+    .party-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .party-welcome-image {
+        justify-content: center;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .venue-card {
+        padding: 30px 40px;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .venue-details {
+        align-items: center;
+    }
+    
+    .venue-info {
+        font-size: 1.25rem;
+    }
+    
+    .venue-action {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .sales-title {
+        font-size: 2.5rem;
+    }
+
+    .portfolio-title {
+        font-size: 2.3rem;
+    }
+
+    .newsletter-title {
+        font-size: 2.2rem;
+    }
+    
+    .newsletter-card {
+        padding: 50px 20px;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+        border-radius: 12px;
+        background-color: transparent;
+        box-shadow: none;
+        border: none;
+        gap: 15px;
+    }
+    
+    .newsletter-input {
+        background-color: #FFFFFF;
+        border: 1.5px solid rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+        text-align: center;
+        width: 100%;
+    }
+    
+    .newsletter-btn {
+        border-radius: 8px;
+        width: 100%;
+    }
+
+    .footer-top-row {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .footer-contacts {
+        align-items: center;
+    }
+    
+    .footer-bottom-row {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+/* Small Mobile Screens (max-width: 480px) */
+@media (max-width: 480px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .circular-frame {
+        width: 260px;
+        height: 260px;
+    }
+    
+    .best-offer-title {
+        font-size: 2.2rem;
+    }
+
+    .best-offer-year {
+        font-size: 3.2rem;
+    }
+}
